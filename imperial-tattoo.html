@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperial Tattoo — West Haven, CT · Since 1997</title>
+<meta name="description" content="Imperial Tattoo is a custom tattoo shop on Campbell Ave in West Haven, CT. Owner Izzy Morales and crew have been putting ink to skin since 1997. Perfect 5-star rating. Walk-ins & appointments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Russo+One&family=Archivo:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0C0A09;
+    --soot: #141210;
+    --char: #1C1917;
+    --ash: #292524;
+    --stone: #44403C;
+    --dust: #78716C;
+    --bone: #D6D3D1;
+    --cream: #F5F5F4;
+    --white: #FAFAF9;
+    --red: #B91C1C;
+    --red-bright: #DC2626;
+    --red-dark: #7F1D1D;
+    --red-glow: rgba(185, 28, 28, 0.12);
+    --red-hot: #EF4444;
+    --script: 'Pinyon Script', cursive;
+    --display: 'Russo One', sans-serif;
+    --body: 'Archivo', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    color: var(--cream);
+    background: var(--black);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--red); color: var(--white); }
+
+  /* ══════ NAV ══════ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.1rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(12, 10, 9, 0.95); backdrop-filter: blur(8px); }
+  .nav-logo {
+    font-family: var(--script);
+    font-size: 1.7rem; color: var(--red-bright);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--dust); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--red-bright); }
+  .nav-links .btn-book {
+    background: var(--red); color: var(--cream);
+    padding: 0.55rem 1.3rem; border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-links .btn-book:hover { background: var(--red-bright); transform: translateY(-1px); }
+  .mob-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+  .mob-toggle span { display: block; width: 22px; height: 1.5px; background: var(--cream); margin: 5px 0; }
+
+  /* ══════ HERO ══════ */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  /* Grungy texture overlay */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, var(--red-glow) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(185, 28, 28, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  /* Red drip line */
+  .hero::after {
+    content: '';
+    position: absolute; top: 0; left: 50%;
+    width: 2px; height: 100px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    opacity: 0.4;
+  }
+
+  .hero-est {
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--script);
+    font-size: clamp(4rem, 11vw, 8.5rem);
+    color: var(--cream); line-height: 0.85;
+    margin-bottom: 0.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+
+  .hero-sub-display {
+    font-family: var(--display);
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem; font-weight: 300;
+    color: var(--dust); max-width: 440px;
+    line-height: 1.7; margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .btn-red {
+    display: inline-block;
+    background: var(--red); color: var(--cream);
+    font-size: 0.74rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; padding: 1rem 2.2rem;
+    border-radius: 2px; border: 2px solid var(--red);
+    transition: all 0.3s;
+  }
+  .btn-red:hover { background: var(--red-bright); border-color: var(--red-bright); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(185, 28, 28, 0.3); }
+  .btn-outline {
+    display: inline-block; background: transparent;
+    color: var(--cream);
+    font-size: 0.74rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; padding: 1rem 2.2rem;
+    border-radius: 2px; border: 2px solid var(--ash);
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--red); color: var(--red-bright); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute; bottom: 3rem;
+    display: flex; gap: 3rem;
+    opacity: 0; animation: fadeUp 0.7s 1s forwards;
+  }
+  .hstat { text-align: center; }
+  .hstat strong {
+    display: block; font-family: var(--display);
+    font-size: 1.6rem; color: var(--red-bright);
+  }
+  .hstat span {
+    font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone);
+  }
+
+  /* ══════ SHARED ══════ */
+  section { padding: 5.5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .tag {
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 0.75rem;
+  }
+  .title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--cream); line-height: 1.1; margin-bottom: 1rem;
+  }
+  .desc {
+    font-size: 1rem; font-weight: 300;
+    color: var(--dust); line-height: 1.75; max-width: 500px;
+  }
+
+  /* ══════ ABOUT ══════ */
+  .about { background: var(--soot); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
+  .about-content .desc { margin-bottom: 2rem; }
+
+  .about-facts { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+  .about-facts li {
+    font-size: 0.92rem; font-weight: 500; color: var(--bone);
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .about-facts li::before {
+    content: '✕'; color: var(--red); font-size: 0.6rem; font-weight: 800; flex-shrink: 0;
+  }
+
+  .about-visual { position: relative; }
+  .about-img {
+    background: linear-gradient(145deg, var(--ash), var(--char));
+    border: 1px solid var(--ash); border-radius: 3px;
+    aspect-ratio: 4/5; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img::before {
+    content: 'EST. 1997';
+    font-family: var(--display);
+    font-size: 1.2rem; letter-spacing: 0.2em;
+    color: var(--stone); opacity: 0.15;
+  }
+  /* Red corner accent */
+  .about-img::after {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    border-top: 50px solid var(--red);
+    border-right: 50px solid transparent;
+  }
+
+  .about-badge {
+    position: absolute; bottom: -12px; right: -12px;
+    background: var(--red); color: var(--cream);
+    padding: 1rem 1.2rem; border-radius: 3px;
+    text-align: center;
+  }
+  .about-badge strong {
+    display: block; font-family: var(--display); font-size: 1.5rem; line-height: 1;
+  }
+  .about-badge span { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .btn-ig {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.74rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none;
+    border: 2px solid var(--ash); padding: 0.8rem 1.6rem;
+    border-radius: 2px; transition: all 0.3s;
+  }
+  .btn-ig:hover { border-color: var(--red); color: var(--red-bright); }
+
+  /* ══════ ARTISTS ══════ */
+  .artists { background: var(--black); }
+  .artists-header { text-align: center; max-width: 540px; margin: 0 auto 3rem; }
+  .artists-header .desc { margin: 0 auto; }
+  .artist-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .artist-card {
+    background: var(--soot); border: 1px solid var(--ash);
+    border-radius: 3px; padding: 1.75rem 1.25rem;
+    text-align: center; transition: all 0.35s;
+    position: relative; overflow: hidden;
+  }
+  .artist-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--red);
+    transform: scaleX(0); transition: transform 0.35s;
+  }
+  .artist-card:hover::after { transform: scaleX(1); }
+  .artist-card:hover { border-color: var(--red-dark); transform: translateY(-3px); }
+
+  .artist-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--ash); margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; color: var(--stone);
+    border: 2px solid var(--stone);
+  }
+  .artist-card h3 {
+    font-family: var(--display);
+    font-size: 0.85rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--cream);
+    margin-bottom: 0.35rem;
+  }
+  .artist-card p { font-size: 0.78rem; color: var(--dust); font-weight: 400; }
+
+  /* ══════ SERVICES ══════ */
+  .services { background: var(--soot); }
+  .services-header { text-align: center; max-width: 540px; margin: 0 auto 3.5rem; }
+  .services-header .desc { margin: 0 auto; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .svc-card {
+    background: var(--char); border: 1px solid var(--ash);
+    padding: 2rem 1.6rem; border-radius: 3px;
+    transition: all 0.35s;
+  }
+  .svc-card:hover { border-color: var(--red-dark); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+  .svc-card h3 {
+    font-family: var(--display);
+    font-size: 0.9rem; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--cream); margin-bottom: 0.6rem;
+  }
+  .svc-card p { font-size: 0.85rem; color: var(--dust); line-height: 1.65; }
+
+  /* ══════ REVIEWS ══════ */
+  .reviews { background: var(--black); }
+  .reviews-header { text-align: center; max-width: 540px; margin: 0 auto 3rem; }
+  .reviews-header .desc { margin: 0 auto; }
+  .stars-row { color: var(--red-bright); font-size: 1.1rem; margin-bottom: 0.75rem; display: flex; justify-content: center; gap: 0.25rem; }
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .rev-card {
+    background: var(--soot); border: 1px solid rgba(255,255,255,0.03);
+    border-radius: 3px; padding: 1.75rem;
+  }
+  .rev-card .rs { color: var(--red); font-size: 0.7rem; letter-spacing: 0.08em; margin-bottom: 0.85rem; }
+  .rev-card blockquote { font-size: 0.9rem; color: var(--bone); line-height: 1.7; font-weight: 300; margin-bottom: 1rem; font-style: italic; }
+  .rev-author { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); }
+
+  /* ══════ DETAILS ══════ */
+  .details { background: var(--soot); }
+  .det-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; }
+  .det-col h3 {
+    font-family: var(--display);
+    font-size: 1.2rem; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--cream); margin-bottom: 1.25rem;
+  }
+  .hrs { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .hrs li {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; font-weight: 400; color: var(--dust);
+    padding-bottom: 0.5rem; border-bottom: 1px solid var(--ash);
+  }
+  .hrs li .d { font-weight: 600; color: var(--bone); }
+  .hrs li.closed .t { color: var(--red); font-weight: 600; }
+
+  .cl { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.9rem; color: var(--dust); line-height: 1.5; }
+  .cl .ic { flex-shrink: 0; }
+  .cl a { color: var(--dust); text-decoration: none; transition: color 0.3s; }
+  .cl a:hover { color: var(--red-bright); }
+
+  .appt-box {
+    background: var(--red-glow); border: 1px solid rgba(185, 28, 28, 0.2);
+    border-radius: 3px; padding: 1.35rem;
+    font-size: 0.85rem; color: var(--bone); line-height: 1.6;
+  }
+  .appt-box strong {
+    display: block; color: var(--red-bright);
+    font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ══════ CTA ══════ */
+  .cta-section {
+    background: var(--red); color: var(--cream);
+    text-align: center; padding: 4.5rem 2rem;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.1) 0%, transparent 70%);
+  }
+  .cta-section .tag { color: rgba(250,250,249,0.5); }
+  .cta-section .title { color: var(--cream); }
+  .cta-section .desc { color: rgba(250,250,249,0.7); margin: 0 auto 2rem; }
+  .btn-dark {
+    display: inline-block;
+    background: var(--black); color: var(--red-bright);
+    font-size: 0.74rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; padding: 1rem 2.4rem;
+    border-radius: 2px; transition: all 0.3s; position: relative; z-index: 1;
+  }
+  .btn-dark:hover { background: var(--soot); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+
+  /* ══════ FOOTER ══════ */
+  footer {
+    background: var(--black); color: var(--stone);
+    padding: 2.5rem 2rem; text-align: center; font-size: 0.72rem;
+  }
+  .f-brand { font-family: var(--script); font-size: 1.3rem; color: var(--red); margin-bottom: 0.5rem; }
+  footer a { color: var(--stone); text-decoration: none; transition: color 0.3s; }
+  footer a:hover { color: var(--red-bright); }
+  .f-links { display: flex; justify-content: center; gap: 1.5rem; margin: 0.75rem 0; }
+  .f-links a { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* ══════ ANIMATIONS ══════ */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ══════ RESPONSIVE ══════ */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-visual { max-width: 320px; margin: 0 auto; }
+    .artist-grid { grid-template-columns: 1fr 1fr; }
+    .svc-grid, .rev-grid { grid-template-columns: 1fr 1fr; }
+    .det-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: rgba(12,10,9,0.97); padding: 1.5rem 2rem; gap: 1.25rem;
+    }
+    .mob-toggle { display: block; }
+    .artist-grid, .svc-grid, .rev-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Imperial</a>
+  <button class="mob-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#artists">Artists</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="sms:2035893715" class="btn-book">Text to Book</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-est">West Haven, CT · Since 1997</p>
+  <h1>Imperial</h1>
+  <p class="hero-sub-display">Tattoo Studio</p>
+  <p class="hero-desc">Custom ink by artists who've been doing this for decades. Walk-ins welcome. Appointments by text. 90 Campbell Ave.</p>
+  <div class="hero-btns">
+    <a href="sms:2035893715" class="btn-red">Text for Appointment</a>
+    <a href="#services" class="btn-outline">See What We Do</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><strong>5.0 ★</strong><span>Google Rating</span></div>
+    <div class="hstat"><strong>27+</strong><span>Years Inking</span></div>
+    <div class="hstat"><strong>69</strong><span>5-Star Reviews</span></div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-content reveal">
+        <p class="tag">The Shop</p>
+        <h2 class="title">Ink With Intent<br>Since '97</h2>
+        <p class="desc">Imperial Tattoo is Izzy Morales. He started putting ink to skin in 1997 and hasn't stopped. What began as a one-man craft grew into a shop with a crew of artists who share the same standard — every piece custom, every client respected, every line clean.</p>
+        <ul class="about-facts">
+          <li>Owner-operated since 1997 — not a chain, not a franchise</li>
+          <li>Multiple artists on staff with distinct styles</li>
+          <li>Walk-ins welcome, appointments by text</li>
+          <li>Clean, professional, welcoming environment</li>
+          <li>First tattoo? You're in good hands</li>
+        </ul>
+        <a href="https://www.instagram.com/imperialtattoo.ct/" target="_blank" rel="noopener" class="btn-ig">📸 @imperialtattoo.ct</a>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-img"></div>
+        <div class="about-badge">
+          <strong>5.0</strong>
+          <span>★ Perfect Rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTISTS -->
+<section id="artists" class="artists">
+  <div class="container">
+    <div class="artists-header reveal">
+      <p class="tag">The Crew</p>
+      <h2 class="title">Meet the Artists</h2>
+      <p class="desc">Every artist at Imperial brings their own style. Tell us your vision — we'll match you with the right hand.</p>
+    </div>
+    <div class="artist-grid">
+      <div class="artist-card reveal">
+        <div class="artist-icon">👑</div>
+        <h3>Izzy</h3>
+        <p>Owner · All styles · 27+ years</p>
+      </div>
+      <div class="artist-card reveal">
+        <div class="artist-icon">🎨</div>
+        <h3>Nina</h3>
+        <p>Custom work · Detail-oriented</p>
+      </div>
+      <div class="artist-card reveal">
+        <div class="artist-icon">🔥</div>
+        <h3>Haimai</h3>
+        <p>Bold style · High detail</p>
+      </div>
+      <div class="artist-card reveal">
+        <div class="artist-icon">💀</div>
+        <h3>Mel</h3>
+        <p>Traditional · Neo-trad</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <p class="tag">What We Do</p>
+      <h2 class="title">Services</h2>
+      <p class="desc">From small custom pieces to full sleeves — if you can imagine it, we can ink it.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <h3>Custom Tattoos</h3>
+        <p>Every piece is designed with you. Bring a reference, bring an idea, or let us draw something from scratch. No flash-only limits.</p>
+      </div>
+      <div class="svc-card reveal">
+        <h3>Cover-Ups</h3>
+        <p>Old ink you're not proud of? We specialize in turning regrets into art. Consultations always free.</p>
+      </div>
+      <div class="svc-card reveal">
+        <h3>Lettering &amp; Script</h3>
+        <p>Names, quotes, memorial text — hand-drawn lettering in any style from elegant script to bold block.</p>
+      </div>
+      <div class="svc-card reveal">
+        <h3>Portraits &amp; Realism</h3>
+        <p>Photo-realistic portraits, memorial pieces, nature work. Requires consultation — the detail matters.</p>
+      </div>
+      <div class="svc-card reveal">
+        <h3>Traditional &amp; Neo-Trad</h3>
+        <p>Bold lines, saturated color, classic American and Japanese traditional. Old-school done right.</p>
+      </div>
+      <div class="svc-card reveal">
+        <h3>Black &amp; Grey</h3>
+        <p>Fine-line work, shading, geometric, dot work. Clean monochrome pieces that age beautifully.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <div class="stars-row">★ ★ ★ ★ ★</div>
+      <p class="tag">From the Chair</p>
+      <h2 class="title">What People Say</h2>
+      <p class="desc">Perfect 5.0-star rating on Google. 69 reviews. Zero complaints.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card reveal">
+        <div class="rs">★★★★★</div>
+        <blockquote>"Izzy and Nina are two of the most kind and professional people I've met. The second I walked in I felt a very warm nice vibe. Nina worked with my budget and I got the tattoo of a lifetime."</blockquote>
+        <p class="rev-author">— Google Review</p>
+      </div>
+      <div class="rev-card reveal">
+        <div class="rs">★★★★★</div>
+        <blockquote>"It turned out exactly the way I wanted! Super attentive and detailed work. They paid attention to every little thing. From now on, this is my go-to place for tattoos."</blockquote>
+        <p class="rev-author">— Google Review</p>
+      </div>
+      <div class="rev-card reveal">
+        <div class="rs">★★★★★</div>
+        <blockquote>"I've spent time in tattoo shops on the East &amp; West coasts as well as a dozen shops in the Orient. Izzy, Ogre &amp; Mel are what's up. Get over to see them in West Haven."</blockquote>
+        <p class="rev-author">— Google Review</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section id="visit" class="details">
+  <div class="container">
+    <div class="det-grid">
+      <div class="det-col reveal">
+        <p class="tag">Hours</p>
+        <h3>When We're Open</h3>
+        <ul class="hrs">
+          <li><span class="d">Monday</span><span class="t">11 AM – 6 PM</span></li>
+          <li><span class="d">Tuesday</span><span class="t">11 AM – 6 PM</span></li>
+          <li><span class="d">Wednesday</span><span class="t">11 AM – 6 PM</span></li>
+          <li><span class="d">Thursday</span><span class="t">11 AM – 6 PM</span></li>
+          <li><span class="d">Friday</span><span class="t">11 AM – 8 PM</span></li>
+          <li><span class="d">Saturday</span><span class="t">11 AM – 8 PM</span></li>
+          <li class="closed"><span class="d">Sunday</span><span class="t">Closed</span></li>
+        </ul>
+      </div>
+      <div class="det-col reveal">
+        <p class="tag">Location</p>
+        <h3>Find the Shop</h3>
+        <div class="cl"><span class="ic">📍</span><span>90 Campbell Avenue<br>West Haven, CT 06516</span></div>
+        <div class="cl"><span class="ic">📞</span><a href="tel:2039321887">(203) 932-1887</a> <span style="color:var(--stone);font-size:0.78rem;margin-left:0.25rem;">shop</span></div>
+        <div class="cl"><span class="ic">💬</span><a href="sms:2035893715">(203) 589-3715</a> <span style="color:var(--stone);font-size:0.78rem;margin-left:0.25rem;">text Izzy</span></div>
+        <div class="cl"><span class="ic">📸</span><a href="https://www.instagram.com/imperialtattoo.ct/" target="_blank" rel="noopener">@imperialtattoo.ct</a></div>
+        <div class="cl"><span class="ic">📸</span><a href="https://www.instagram.com/itattoo/" target="_blank" rel="noopener">@itattoo</a> <span style="color:var(--stone);font-size:0.78rem;margin-left:0.25rem;">Izzy's work</span></div>
+      </div>
+      <div class="det-col reveal">
+        <p class="tag">Booking</p>
+        <h3>How It Works</h3>
+        <div class="appt-box">
+          <strong>Walk-Ins &amp; Appointments</strong>
+          Walk-ins are welcome for smaller pieces. For larger or more detailed work, text Izzy at (203) 589-3715 to set up a consultation. We'll talk through your idea, size, placement, and match you with the right artist.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal" style="position:relative;z-index:1;">
+    <p class="tag">Ready?</p>
+    <h2 class="title">Get Inked</h2>
+    <p class="desc">Text Izzy to book your session. Walk-ins welcome for smaller pieces. 90 Campbell Ave, West Haven.</p>
+    <a href="sms:2035893715" class="btn-dark">Text (203) 589-3715</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">Imperial Tattoo</div>
+  <div class="f-links">
+    <a href="https://www.instagram.com/imperialtattoo.ct/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/izzymoralestattoos/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.yelp.com/biz/imperial-tattoo-west-haven" target="_blank" rel="noopener">Yelp</a>
+    <a href="https://maps.google.com/?q=90+Campbell+Ave+West+Haven+CT" target="_blank" rel="noopener">Directions</a>
+  </div>
+  <p>&copy; 2026 Imperial Tattoo · 90 Campbell Ave, West Haven, CT 06516</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 60); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open')));
+</script>
+</body>
+</html>
